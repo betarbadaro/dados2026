@@ -1,0 +1,12 @@
+
+
+# SE A HORA ESTIVER ENTRE 88-12
+# HORÁRIO COMERCIAL
+#SE A HORA ESTIVERENTRE 13 E 14
+# HORÁRIO DE ALMOÇO
+
+a = 1
+b = 2
+c = a>1 and b==2
+print(c)
+

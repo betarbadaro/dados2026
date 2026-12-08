@@ -16,19 +16,29 @@ while True:
         if estoque < 0:
             raise ValueError("A quantidade não pode ser negativa!")
 
-
         produtos.append(produto)
         quantidades.append(estoque)
         print(f"Produto '{produto}' cadastrado com sucesso!")
 
     except ValueError as erro:
         if "invalid literal for int()" in str(erro):
-            print("ERRO! Você digitou um caracter, informe um número inteiro.")
+            print("ERRO! Valor inválido, informe um número inteiro (sem letras ou casas decimais).")
         else:
             print("ERRO:", erro)
 
+    except Exception:
+        print("ERRO! Ocorreu um erro inesperado!")
+
+    finally:
+        print("-" * 40)
+
+    # Só aceita S ou N; qualquer outra resposta pergunta novamente
     continuar = input("Deseja cadastrar um novo produto? (S/N): ").strip().upper()
-    if continuar != "S":
+    while continuar not in ("S", "N"):
+        print("Opção inválida! Digite apenas S ou N.")
+        continuar = input("Deseja cadastrar um novo produto? (S/N): ").strip().upper()
+
+    if continuar == "N":
         break
 
 
